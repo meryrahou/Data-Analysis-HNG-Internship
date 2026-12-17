@@ -51,7 +51,7 @@ print(Historical_data.index.is_monotonic_increasing)
 Historical_data = Historical_data.asfreq('D')
 
 # Fill missing values using forward fill
-Historical_data.fillna(method='ffill', inplace=True)
+Historical_data.ffill(inplace=True)
 
 # Debug: Check frequency and filled values
 print(Historical_data.index.freq)
