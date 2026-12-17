@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from geopy.geocoders import OpenCage
 
@@ -5,8 +6,9 @@ from geopy.geocoders import OpenCage
 # Loading crosschecked CSV into a DataFrame
 df = pd.read_csv('./Stage1/YOBE_crosschecked.csv')
 
-# Initialize OpenCage geocoder with personal API key
-geolocator = OpenCage(api_key='609fd728f00040729a345e1e86063f27')
+# Initialize OpenCage geocoder. The key is read from the environment, never stored in code:
+#   export OPENCAGE_API_KEY=your_key
+geolocator = OpenCage(api_key=os.environ["OPENCAGE_API_KEY"])
 
 # Step 0 : Geocode an address
 def geocode_address(state, lga, ward, pu_name=None, pu_code=None):
